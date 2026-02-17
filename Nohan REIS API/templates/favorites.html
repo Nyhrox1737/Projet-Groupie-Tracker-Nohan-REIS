@@ -1,0 +1,45 @@
+{{define "favorites"}}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Favoris</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/agents/list">Agents</a>
+            <a href="/maps/list">Maps</a>
+            <a href="/weapons/list">Armes</a>
+            <a href="/favorites/list">Favoris</a>
+        </nav>
+    </header>
+    <div class="container">
+        <h1>Mes Favoris</h1>
+
+        {{if .}}
+        <div class="grid">
+            {{range .}}
+            <div class="card">
+                <h3>{{.Name}}</h3>
+                <p>Type: {{.Type}}</p>
+                <img src="{{.Icon}}" alt="{{.Name}}">
+                <form action="/favorites/remove" method="post">
+                    <input type="hidden" name="uuid" value="{{.Uuid}}">
+                    <button type="submit" style="background-color: var(--valorant-dark);">Supprimer</button>
+                </form>
+            </div>
+            {{end}}
+        </div>
+        {{else}}
+        <p style="text-align: center;">Vous n'avez pas encore de favoris.</p>
+        {{end}}
+    </div>
+</body>
+
+</html>
+{{end}}

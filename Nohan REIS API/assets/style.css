@@ -1,0 +1,101 @@
+body {
+    background-color: #1a1a1a;
+    color: #ece8e1;
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+nav {
+    background-color: #0f1923;
+    padding: 20px;
+    text-align: center;
+}
+
+nav a {
+    color: #ece8e1;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: #ff4655;
+}
+
+.container {
+    padding: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+h1 {
+    color: #ff4655;
+    text-align: center;
+}
+
+form {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+}
+
+button {
+    background-color: #ff4655;
+    color: white;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background-color: #2a2a2a;
+    width: 250px;
+    padding: 20px;
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+}
+
+.card h3 {
+    color: #ff4655;
+}
+
+.pagination {
+    text-align: center;
+    margin: 40px;
+}
+
+.pagination a,
+.pagination strong {
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+}
+
+.pagination strong {
+    color: #ff4655;
+}
+
+ul {
+    padding: 0;
+    list-style-type: none;
+}
+
+li {
+    margin: 5px 0;
+}

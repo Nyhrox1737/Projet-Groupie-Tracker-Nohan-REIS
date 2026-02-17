@@ -1,0 +1,77 @@
+{{define "about"}}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos - Valorant API</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/agents/list">Agents</a>
+            <a href="/maps/list">Maps</a>
+            <a href="/weapons/list">Armes</a>
+            <a href="/favorites/list">Favoris</a>
+            <a href="/about">À Propos</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Synthèse du Projet</h1>
+
+        <div class="card" style="text-align: left; width: 100%;">
+            <h3>1. Décomposition et Phases Clés</h3>
+            <p>Le projet a été décomposé en quatre phases majeures :</p>
+            <ul>
+                <li><strong>Phase d'Initialisation :</strong> Mise en place de l'architecture Go (MVC) et configuration
+                    du serveur HTTP de base.</li>
+                <li><strong>Phase de Développement API :</strong> Création des services de récupération de données
+                    depuis l'API Valorant et gestion des structures de données.</li>
+                <li><strong>Phase de Fonctionnalités Avancées :</strong> Implémentation du système de favoris avec
+                    persistance locale via un fichier JSON et ajout des fonctions de filtrage/recherche.</li>
+                <li><strong>Phase de Finalisation et Design :</strong> Création d'une interface visuelle simple et
+                    cohérente (CSS débutant) et rédaction de la documentation complète.</li>
+            </ul>
+        </div>
+
+        <div class="card" style="text-align: left; width: 100%; margin-top: 20px;">
+            <h3>2. Répartition des Tâches</h3>
+            <p>S'agissant d'un projet individuel, l'organisation a reposé sur une répartition logique par modules. J'ai
+                alterné entre le développement backend (Go) et l'intégration frontend (HTML/CSS) pour garder une vision
+                globale constante. La priorité a été donnée aux services de données avant d'attaquer les contrôleurs et
+                les vues.</p>
+        </div>
+
+        <div class="card" style="text-align: left; width: 100%; margin-top: 20px;">
+            <h3>3. Gestion du Temps et Priorités</h3>
+            <p>Le temps a été géré en utilisant une méthode de priorisation simple :</p>
+            <ul>
+                <li><strong>Priorité Haute :</strong> Connectivité API, affichage des listes et navigation entre les
+                    pages.</li>
+                <li><strong>Priorité Moyenne :</strong> Filtres de recherche, système de favoris et gestion des erreurs
+                    de chargement.</li>
+                <li><strong>Priorité Basse :</strong> Améliorations esthétiques et peaufinage du design final.</li>
+            </ul>
+        </div>
+
+        <div class="card" style="text-align: left; width: 100%; margin-top: 20px;">
+            <h3>4. Stratégie de Documentation</h3>
+            <p>La stratégie adoptée a consisté à documenter au fur et à mesure du développement. Le README a servi de
+                guide technique principal, tandis que cette page "À Propos" offre une perspective sur la méthodologie de
+                gestion de projet utilisée pour atteindre les objectifs fixés.</p>
+        </div>
+
+        <div class="card" style="text-align: left; width: 100%; margin-top: 20px;">
+            <h3>Informations API</h3>
+            <p><strong>API :</strong> Valorant-API.com</p>
+            <p><strong>Endpoints :</strong> /v1/agents, /v1/maps, /v1/weapons</p>
+        </div>
+    </div>
+</body>
+
+</html>
+{{end}}

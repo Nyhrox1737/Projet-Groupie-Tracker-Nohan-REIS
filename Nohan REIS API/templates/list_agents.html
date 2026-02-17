@@ -1,0 +1,66 @@
+{{define "list_agents"}}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Agents</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/agents/list">Agents</a>
+            <a href="/maps/list">Maps</a>
+            <a href="/weapons/list">Armes</a>
+            <a href="/favorites/list">Favoris</a>
+            <a href="/about">À Propos</a>
+        </nav>
+    </header>
+    <div class="container" style="margin-bottom: 0;">
+        <form action="/agents/search" method="get">
+            <input type="text" name="query" placeholder="RECHERCHER UN AGENT...">
+            <button type="submit">Rechercher</button>
+        </form>
+    </div>
+    <div class="container">
+        <h1>Liste des Agents</h1>
+        <div class="grid">
+            {{range .Agents}}
+            <div class="card">
+                <h3>{{.DisplayName}}</h3>
+                <p style="font-size: 0.8rem; height: 60px; overflow: hidden; text-overflow: ellipsis;">{{.Description}}
+                </p>
+                <img src="{{.DisplayIcon}}" alt="{{.DisplayName}}">
+                <form action="/favorites/add" method="post">
+                    <input type="hidden" name="uuid" value="{{.Uuid}}">
+                    <input type="hidden" name="type" value="agent">
+                    <input type="hidden" name="name" value="{{.DisplayName}}">
+                    <input type="hidden" name="icon" value="{{.DisplayIcon}}">
+                    <button type="submit">Ajouter aux favoris</button>
+                </form>
+                <ul style="text-align: left; font-size: 0.8rem; margin-top: 10px;">
+                    {{range .Abilities}}
+                    <li>{{.DisplayName}}</li>
+                    {{end}}
+                </ul>
+            </div>
+            {{end}}
+        </div>
+
+        <div class="pagination">
+            {{range .Pages}}
+            {{if eq . $.CurrentPage}}
+            <strong>{{.}}</strong>
+            {{else}}
+            <a href="/agents/list?page={{.}}">{{.}}</a>
+            {{end}}
+            {{end}}
+        </div>
+    </div>
+</body>
+
+</html>
+{{end}}

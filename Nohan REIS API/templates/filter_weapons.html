@@ -1,0 +1,104 @@
+{{define "filter_weapons"}}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filtre des Armes</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/agents/list">Agents</a>
+            <a href="/maps/list">Maps</a>
+            <a href="/weapons/list">Armes</a>
+            <a href="/favorites/list">Favoris</a>
+        </nav>
+    </header>
+    <div class="container">
+        <form action="/weapons/filter" method="get"
+            style="flex-direction: column; align-items: stretch; max-width: 800px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <div>
+                    <h2
+                        style="color: var(--val-red); margin-bottom: 15px; font-size: 1.2rem; text-transform: uppercase;">
+                        Catégories</h2>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <div>
+                            <input type="checkbox" name="categories" id="heavy" value="Heavy Weapons">
+                            <label for="heavy">Heavy Weapons</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" name="categories" id="rifles" value="Assault Rifles">
+                            <label for="rifles">Assault Rifles</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" name="categories" id="shotguns" value="Shotguns">
+                            <label for="shotguns">Shotguns</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" name="categories" id="sidearms" value="Sidearms">
+                            <label for="sidearms">Sidearms</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" name="categories" id="sniper" value="Sniper Rifles">
+                            <label for="sniper">Sniper Rifles</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" name="categories" id="smg" value="SMGs">
+                            <label for="smg">SMGs</label>
+                        </div>
+                        <div>
+                            <input type="checkbox" name="categories" id="melee" value="Melee">
+                            <label for="melee">Melee</label>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h2
+                        style="color: var(--val-red); margin-bottom: 15px; font-size: 1.2rem; text-transform: uppercase;">
+                        Paramètres</h2>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div>
+                            <label for="price" style="display: block; margin-bottom: 5px;">Prix Max :</label>
+                            <input type="number" name="price" id="price" style="width: 100%;">
+                        </div>
+                        <div>
+                            <label for="damage" style="display: block; margin-bottom: 5px;">Dégats Min :</label>
+                            <input type="number" name="damage" id="damage" style="width: 100%;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" style="margin-top: 30px;">Appliquer les Filtres</button>
+        </form>
+    </div>
+    <div class="container">
+        <h1>Liste des Armes (Filtrée)</h1>
+        <div class="grid">
+            {{range .}}
+            <div class="card">
+                <h3>{{.DisplayName}}</h3>
+                <p>Catégorie : {{.ShopData.CategoryText}}</p>
+                <p>Prix : {{.ShopData.Cost}}</p>
+                <img src="{{.DisplayIcon}}" alt="{{.DisplayName}}">
+                <form action="/favorites/add" method="post">
+                    <input type="hidden" name="uuid" value="{{.Uuid}}">
+                    <input type="hidden" name="type" value="weapon">
+                    <input type="hidden" name="name" value="{{.DisplayName}}">
+                    <input type="hidden" name="icon" value="{{.DisplayIcon}}">
+                    <button type="submit">Ajouter aux favoris</button>
+                </form>
+            </div>
+            {{else}}
+            <p style="grid-column: 1 / -1; text-align: center;">Aucune arme ne correspond aux critères.</p>
+            {{end}}
+        </div>
+    </div>
+</body>
+
+</html>
+{{end}}
